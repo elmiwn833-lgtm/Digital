@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxeFloor Academy</title>
+  <!-- STRIPE -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <style>
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:#f6f7fb;color:#111}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:#111;color:white}
+    nav button{background:none;border:none;color:white;font-weight:bold;cursor:pointer}
+    header{padding:4rem 2rem;text-align:center;background:linear-gradient(135deg,#111,#333);color:white}
+    section{max-width:1100px;margin:auto;padding:3rem 1.5rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+    .card{background:white;padding:2rem;border-radius:18px;box-shadow:0 15px 35px rgba(0,0,0,.1)}
+    .btn{background:#c9a44c;color:black;padding:.8rem 1.6rem;border:none;border-radius:30px;font-weight:bold;cursor:pointer}
+    input,select{width:100%;padding:.8rem;border-radius:10px;border:1px solid #ccc;margin-bottom:1rem}
+    #auth,#dashboard,#courses{display:none}
+    iframe{width:100%;height:300px;border:none;border-radius:14px}
+  </style>
+</head>
+<body>
+
+<nav>
+  <strong>LuxeFloor Academy</strong>
+  <div>
+    <button onclick="setLang('fr')">FR</button> | <button onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<header>
+  <h1 id="title">Maîtrise la rénovation de sols de luxe</h1>
+  <p id="subtitle">Formations premium pour professionnels et passionnés</p>
+  <button class="btn" onclick="showAuth()">Accéder aux cours</button>
+</header>
+
+<section>
+  <h2>Nos cours</h2>
+  <div class="grid">
+    <div class="card">Maths du bâtiment</div>
+    <div class="card">Programmation (gestion chantier)</div>
+    <div class="card">Langues pro</div>
+    <div class="card">Marketing artisan luxe</div>
+  </div>
+</section>
+
+<section id="auth">
+  <div class="grid">
+    <div class="card">
+      <h3>Inscription</h3>
+      <input placeholder="Email" />
+      <input type="password" placeholder="Mot de passe" />
+      <button class="btn" onclick="login()">Créer un compte</button>
+    </div>
+    <div class="card">
+      <h3>Connexion</h3>
+      <input placeholder="Email" />
+      <input type="password" placeholder="Mot de passe" />
+      <button class="btn" onclick="login()">Se connecter</button>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard">
+  <h2>Dashboard élève</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Rénovation sol luxe – 99 CHF</h3>
+      <button class="btn" onclick="pay()">Payer (Stripe)</button>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <h2>Cours débloqué</h2>
+  <div class="card">
+    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+    <p>Bienvenue dans ta formation 🎓</p>
+  </div>
+</section>
+
+<footer style="text-align:center;padding:2rem;background:#111;color:white">
+  © 2026 LuxeFloor Academy
+</footer>
+
+<script>
+  const stripe = Stripe('pk_test_REMPLACE_TA_CLE');
+
+  function showAuth(){document.getElementById('auth').style.display='block'}
+  function login(){document.getElementById('auth').style.display='none';document.getElementById('dashboard').style.display='block'}
+  function pay(){localStorage.setItem('paid','yes');unlock()}
+  function unlock(){if(localStorage.getItem('paid'))document.getElementById('courses').style.display='block'}
+
+  const t={fr:{title:'Maîtrise la rénovation de sols de luxe',sub:'Formations premium pour professionnels'},en:{title:'Master luxury floor renovation',sub:'Premium courses for professionals'}}
+  function setLang(l){title.innerText=t[l].title;subtitle.innerText=t[l].sub}
+</script>
+
+<!-- BACKEND À CONNECTER (Node/Firebase/Supabase)
+- Auth Firebase (email + password, hash bcrypt)
+- Stripe Checkout Session (paiement réel)
+- Webhook Stripe -> débloquer cours
+- Sécurité HTTPS + règles Firestore
+-->
+
+</body>
+</html>
